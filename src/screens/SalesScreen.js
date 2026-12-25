@@ -64,7 +64,7 @@ export default function SalesScreen({ navigation }) {
                   return (
                     <View key={i} style={styles.line}>
                       <View style={styles.row}>
-                        <Text style={[styles.lineName, { flex: 1 }]}>{line.productName}</Text>
+                        <Text style={[styles.lineName, { flex: 1 }]}>{line.productName}{line.color || line.size ? ` (${[line.color, line.size].filter(Boolean).join(", ")})` : ""}</Text>
                         <Text style={{ color: lineUp ? colors.success : colors.danger, fontSize: 12, fontWeight: "700" }}>
                           {lineUp ? "+" : "-"}{money(Math.abs(line.lineProfit))}
                         </Text>

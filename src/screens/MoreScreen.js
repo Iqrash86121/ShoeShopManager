@@ -6,6 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import { useAlert } from "../context/AlertContext";
 
 const MENU = [
+  { key: "Products", title: "Products", subtitle: "Inventory, colors, sizes and stock", icon: "cube-outline" },
   { key: "Vendors", title: "Vendors", subtitle: "Suppliers and their bill history", icon: "briefcase-outline" },
   { key: "Customers", title: "Customers", subtitle: "Saved customers and their spending", icon: "people-outline" },
   { key: "Settings", title: "Settings", subtitle: "Change your password", icon: "settings-outline" },

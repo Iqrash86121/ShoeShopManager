@@ -14,6 +14,17 @@ export const useCreateProduct = () => {
     },
   });
 };
+// --- Product Update Hook ---
+export const useUpdateProduct = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, payload }) => (await apiClient.put(`/products/${id}`, payload)).data,
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["products"] });
+      qc.invalidateQueries({ queryKey: ["dashboard"] });
+    },
+  });
+};
 
 export const useDeleteProduct = () => {
   const qc = useQueryClient();

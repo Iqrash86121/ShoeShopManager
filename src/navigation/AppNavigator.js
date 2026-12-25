@@ -13,6 +13,7 @@ import ProductsScreen from "../screens/ProductsScreen";
 import AddProductScreen from "../screens/AddProductScreen";
 import PurchasesScreen from "../screens/PurchasesScreen";
 import AddPurchaseScreen from "../screens/AddPurchaseScreen";
+import PurchaseItemScreen from "../screens/PurchaseItemScreen";
 import SalesScreen from "../screens/SalesScreen";
 import AddSaleScreen from "../screens/AddSaleScreen";
 import MoreScreen from "../screens/MoreScreen";
@@ -22,6 +23,9 @@ import VendorDetailScreen from "../screens/VendorDetailScreen";
 import CustomersScreen from "../screens/CustomersScreen";
 import AddCustomerScreen from "../screens/AddCustomerScreen";
 import SettingsScreen from "../screens/SettingsScreen";
+import PurchaseDetailScreen from "../screens/PurchaseDetailScreen";
+import ProductDetailScreen from "../screens/ProductDetailScreen";
+import EditProductScreen from "../screens/EditProductScreen";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -39,20 +43,21 @@ const stackOptions = {
   contentStyle: { backgroundColor: colors.bg },
 };
 
-function ProductsStack() {
-  return (
-    <Stack.Navigator screenOptions={stackOptions}>
-      <Stack.Screen name="ProductsList" component={ProductsScreen} options={{ title: "Products" }} />
-      <Stack.Screen name="AddProduct" component={AddProductScreen} options={{ title: "New Product" }} />
-    </Stack.Navigator>
-  );
-}
-
 function PurchasesStack() {
   return (
     <Stack.Navigator screenOptions={stackOptions}>
       <Stack.Screen name="PurchasesList" component={PurchasesScreen} options={{ title: "Purchases" }} />
       <Stack.Screen name="AddPurchase" component={AddPurchaseScreen} options={{ title: "New Purchase" }} />
+      <Stack.Screen name="PurchaseItem" component={PurchaseItemScreen} options={{ title: "Add Item" }} />
+      <Stack.Screen
+        name="PurchaseDetail"
+        component={PurchaseDetailScreen}
+        options={({ route }) => ({
+          title: route.params?.purchase?.billNumber
+            ? `Bill #${route.params.purchase.billNumber}`
+            : "Bill Details",
+        })}
+      />
     </Stack.Navigator>
   );
 }
@@ -76,13 +81,20 @@ function MoreStack() {
       <Stack.Screen name="Customers" component={CustomersScreen} options={{ title: "Customers" }} />
       <Stack.Screen name="AddCustomer" component={AddCustomerScreen} options={{ title: "New Customer" }} />
       <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: "Settings" }} />
+      <Stack.Screen name="Products" component={ProductsScreen} options={{ title: "Products" }} />
+      <Stack.Screen name="AddProduct" component={AddProductScreen} options={{ title: "New Product" }} />
+      <Stack.Screen
+        name="ProductDetail"
+        component={ProductDetailScreen}
+        options={({ route }) => ({ title: route.params?.product?.name || "Product Details" })}
+      />
+      <Stack.Screen name="EditProduct" component={EditProductScreen} options={{ title: "Edit Product" }} />
     </Stack.Navigator>
   );
 }
 
 const icons = {
   DashboardTab: ["grid", "grid-outline"],
-  ProductsTab: ["cube", "cube-outline"],
   PurchasesTab: ["cart", "cart-outline"],
   SalesTab: ["cash", "cash-outline"],
   MoreTab: ["menu", "menu-outline"],
@@ -101,7 +113,6 @@ function MainTabs() {
       })}
     >
       <Tab.Screen name="DashboardTab" component={DashboardScreen} options={{ title: "Dashboard" }} />
-      <Tab.Screen name="ProductsTab" component={ProductsStack} options={{ title: "Products" }} />
       <Tab.Screen name="PurchasesTab" component={PurchasesStack} options={{ title: "Purchases" }} />
       <Tab.Screen name="SalesTab" component={SalesStack} options={{ title: "Sales" }} />
       <Tab.Screen name="MoreTab" component={MoreStack} options={{ title: "More" }} />
